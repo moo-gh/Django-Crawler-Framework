@@ -43,6 +43,7 @@ class PageSerializer(serializers.ModelSerializer):
             "agency",
             "status",
             "use_proxy",
+            "remove_images",
             "structure",
             "last_crawl",
             "created_at",
