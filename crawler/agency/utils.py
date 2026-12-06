@@ -333,12 +333,16 @@ def validate_public_http_url(value: str) -> None:
         raise ValidationError(problem)
 
 
-def get_browser_options(use_proxy: bool = False) -> FirefoxOptions:
+def get_browser_options(
+    use_proxy: bool = False,
+    disable_images: bool = True,
+) -> FirefoxOptions:
     """
     Configure and return Firefox browser options for web scraping.
 
     Args:
         use_proxy: Whether to use a SOCKS proxy
+        disable_images: When True, block image loads (permissions.default.image = 2)
 
     Returns:
         FirefoxOptions: Configured browser options
@@ -367,8 +371,10 @@ def get_browser_options(use_proxy: bool = False) -> FirefoxOptions:
         proxy.no_proxy = ""  # No exceptions
         options.proxy = proxy
 
-    # Disable images
-    options.set_preference("permissions.default.image", 2)
+    if disable_images:
+        options.set_preference("permissions.default.image", 2)
+    else:
+        options.set_preference("permissions.default.image", 1)
 
     # Disable JSON output formatting
     options.set_preference("devtools.jsonview.enabled", False)

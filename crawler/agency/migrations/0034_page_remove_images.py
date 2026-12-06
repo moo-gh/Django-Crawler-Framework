@@ -13,7 +13,9 @@ class Migration(migrations.Migration):
             name="remove_images",
             field=models.BooleanField(
                 default=True,
-                help_text="Remove listing-page images and eNAMAD badges after load",
+                help_text=(
+                    "Block image loads in Firefox and remove listing-page img/eNAMAD nodes"
+                ),
             ),
         ),
     ]

@@ -40,7 +40,10 @@ class CrawlerEngine:
                 repetitive links in the page. Defaults to False.
         """
         self.before_initialize_driver(repetitive)
-        success = self.initialize_driver(page["use_proxy"])
+        success = self.initialize_driver(
+            page["use_proxy"],
+            page.get("remove_images", True),
+        )
         if not success:
             return
         self.after_initialize_driver(page["id"])
@@ -77,7 +80,7 @@ class CrawlerEngine:
         driver.execute_script(script)
         return driver
 
-    def initialize_driver(self, use_proxy: bool) -> bool:
+    def initialize_driver(self, use_proxy: bool, remove_images: bool = True) -> bool:
         """
         Initializes the driver for the crawler engine.
 
@@ -85,7 +88,10 @@ class CrawlerEngine:
         node, or a slow Firefox start can make NEW_SESSION wait until the hub
         times out. Retry once so a transient gap does not skip the crawl.
         """
-        options = utils.get_browser_options(use_proxy)
+        options = utils.get_browser_options(
+            use_proxy,
+            disable_images=remove_images,
+        )
         max_attempts = 2
         retry_sleep_seconds = 60
         for attempt in range(1, max_attempts + 1):
