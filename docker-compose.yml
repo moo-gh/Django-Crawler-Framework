@@ -36,6 +36,7 @@ services:
       - crawler_redis
     volumes:
       - .:/app
+      - ./static:/app/crawler/static
       - ./logs:/app/crawler/logs
     restart: unless-stopped
 

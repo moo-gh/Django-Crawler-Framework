@@ -89,7 +89,10 @@ class ReportAdmin(ReadOnlyAdminDateFieldsMIXIN):
         if not obj.picture:
             return None
         filename = str(obj.picture.name).replace("\\", "/").rsplit("/", 1)[-1]
-        url = f"{settings.STATIC_URL}{filename}"
+        static_url = settings.STATIC_URL
+        if not static_url.endswith("/"):
+            static_url = f"{static_url}/"
+        url = f"{static_url}{filename}"
         return format_html('<a href="{url}">Link</a>', url=url)
 
     image_tag.short_description = "Image"

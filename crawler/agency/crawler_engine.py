@@ -1,6 +1,7 @@
 # Don't remove re package, this package used dynamically in code
 import re  # pylint: disable=unused-import
 import json
+import os
 import time
 import traceback
 import redis
@@ -233,11 +234,13 @@ class CrawlerEngine:
         """
         if not self.page.take_picture:
             return
-        # in debug mode static_root is none
-        file_path = f"{settings.STATIC_ROOT or './static'}/{self.report.id}.png"
+        static_dir = settings.STATIC_ROOT or os.path.join(settings.BASE_DIR, "static")
+        filename = f"{self.report.id}.png"
+        file_path = os.path.join(static_dir, filename)
+        os.makedirs(static_dir, exist_ok=True)
         self.driver.get_screenshot_as_file(file_path)
-        self.report.picture = file_path
-        self.report.save()
+        self.report.picture = filename
+        self.report.save(update_fields=["picture"])
 
     def get_elements(self):
         """Find elements from the page source using BeautifulSoup.

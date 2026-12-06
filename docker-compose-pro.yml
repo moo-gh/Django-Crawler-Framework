@@ -47,6 +47,7 @@ services:
       - crawler_redis
     volumes:
       - .:/app
+      - ./static:/app/crawler/static
       - ./logs:/app/crawler/logs
     logging: *default-logging
     networks:
