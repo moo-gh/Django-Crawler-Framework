@@ -105,6 +105,10 @@ class Page(BaseModel):
         MessageTemplate, on_delete=models.SET_NULL, null=True, blank=True
     )
     take_picture = models.BooleanField(default=False)
+    remove_images = models.BooleanField(
+        default=True,
+        help_text="Remove listing-page images and eNAMAD badges after load",
+    )
     cookie = models.ForeignKey(
         Cookie, related_name="pages", on_delete=models.CASCADE, null=True
     )

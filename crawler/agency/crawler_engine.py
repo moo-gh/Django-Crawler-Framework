@@ -177,7 +177,8 @@ class CrawlerEngine:
                 self.driver.get(self.page.url)
                 if not self._navigation_stayed_safe():
                     return False
-                self.remove_some_images(self.driver)
+                if self.page.remove_images:
+                    self.remove_some_images(self.driver)
 
                 # Wait for page to be fully loaded
                 time.sleep(self.page.load_sleep)
