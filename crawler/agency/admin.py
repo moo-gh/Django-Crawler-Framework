@@ -5,6 +5,7 @@ from datetime import datetime
 from rangefilter.filter import DateTimeRangeFilter
 
 from django import forms
+from django.conf import settings
 from django.contrib import admin
 from django.contrib import messages
 from django.utils.html import escape, format_html
@@ -85,10 +86,11 @@ class ReportAdmin(ReadOnlyAdminDateFieldsMIXIN):
 
     def image_tag(self, obj: Report) -> Optional[str]:
         """Generate a clickable image link if available."""
-        if obj.picture:
-            url = "https://www.mo-ghorbani.ir/static/" + obj.picture.path.split("/")[-1]
-            return format_html('<a href="{url}">Link</a>', url=url)
-        return None
+        if not obj.picture:
+            return None
+        filename = str(obj.picture.name).replace("\\", "/").rsplit("/", 1)[-1]
+        url = f"{settings.STATIC_URL}{filename}"
+        return format_html('<a href="{url}">Link</a>', url=url)
 
     image_tag.short_description = "Image"
 
